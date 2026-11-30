@@ -7,7 +7,7 @@
 <meta name="description" content="Pemutar musik Android tanpa iklan. Lirik menyala kata demi kata, juga di layar kunci. Gratis.">
 <meta property="og:title" content="Vintoera">
 <meta property="og:description" content="Musik tanpa iklan. Lirik yang ikut bernyanyi. Gratis untuk Android.">
-<meta property="og:image" content="https://vintoera.my.id/screenshots/player.jpg">
+<meta property="og:image" content="https://vintoera.my.id/visuals/lyrics.jpg">
 <meta name="theme-color" content="#0d0a10">
 <link rel="icon" href="logo-round.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +53,7 @@
           <div class="ly" id="ly">
             <div class="bg"></div>
             <div class="top"><div class="art"></div><div class="tt"><b>Lampu Kota</b><span>Lagu contoh</span></div></div>
-            <div class="lines" id="lyLines"></div>
+            <div class="view" id="lyView"><div class="lines" id="lyLines"></div></div>
             <div class="bar"><i><b id="lyBar"></b></i><span><em id="lyNow" style="font-style:normal">0:00</em><em style="font-style:normal">0:24</em></span></div>
           </div>
         </div>
@@ -65,42 +65,69 @@
     <div class="wrap">
       <div class="chapters">
         <article class="chapter" data-shot="0">
+          <img class="inline" src="visuals/lyrics.jpg" alt="Lirik sinkron di Vintoera" loading="lazy">
           <span class="no">01 · LIRIK</span>
           <h2>Setiap kata menyala tepat saat dinyanyikan.</h2>
           <p>Lirik disinkronkan per suku kata, diambil dari 13 sumber, termasuk Musixmatch, LRCLIB, dan Spicy Lyrics.</p>
           <div class="facts"><span>Terjemahan</span><span>Romaji dan Pinyin</span><span>Tersimpan offline</span></div>
         </article>
         <article class="chapter" data-shot="1">
+          <img class="inline" src="visuals/lockscreen.jpg" alt="Lirik di layar kunci" loading="lazy">
           <span class="no">02 · LAYAR KUNCI</span>
           <h2>Nyalakan layar, liriknya sudah di sana.</h2>
           <p>Saat musik diputar, layar kunci menampilkan lirik, jam, dan kontrol. Geser ke atas untuk membuka HP.</p>
           <p>Buka aplikasi lain, dan baris yang sedang dinyanyikan pindah ke pulau kecil di atas layar.</p>
         </article>
         <article class="chapter" data-shot="2">
+          <img class="inline" src="visuals/home.jpg" alt="Beranda dan autoplay" loading="lazy">
           <span class="no">03 · AUTOPLAY</span>
           <h2>Antrean habis, musiknya tidak.</h2>
           <p>Lagu berikutnya dipilih dekat dengan lagu yang kamu putar, jadi suasananya tidak lompat ke genre yang jauh.</p>
         </article>
         <article class="chapter" data-shot="3">
+          <img class="inline" src="visuals/library.jpg" alt="Koleksi dan playlist" loading="lazy">
           <span class="no">04 · KOLEKSI</span>
           <h2>Playlist dari mana saja, kumpul di satu tempat.</h2>
           <p>Import playlist dari Spotify dan YouTube Music, simpan artis dan album, dan unduh lagunya untuk didengar tanpa sinyal.</p>
         </article>
         <article class="chapter" data-shot="4">
+          <img class="inline" src="visuals/profile.jpg" alt="Akun dan backup" loading="lazy">
           <span class="no">05 · AKUN</span>
           <h2>Ganti HP, koleksimu ikut pindah.</h2>
           <p>Masuk dengan Google atau email. Lagu yang disukai, playlist, dan statistik dengar tersimpan di akun dan kembali begitu kamu masuk lagi.</p>
         </article>
       </div>
       <div class="pin" aria-hidden="true">
-        <div class="vinyl"></div>
-        <div class="device"><div class="screen" id="shots">
-          <img class="on" src="screenshots/lyrics.jpg" alt="">
-          <img src="screenshots/lockscreen.jpg" alt="" loading="lazy">
-          <img src="screenshots/home.jpg" alt="" loading="lazy">
-          <img src="screenshots/library.jpg" alt="" loading="lazy">
-          <img src="screenshots/profile.jpg" alt="" loading="lazy">
-        </div></div>
+        <div class="frame" id="shots">
+          <img class="on" src="visuals/lyrics.jpg" alt="">
+          <img src="visuals/lockscreen.jpg" alt="" loading="lazy">
+          <img src="visuals/home.jpg" alt="" loading="lazy">
+          <img src="visuals/library.jpg" alt="" loading="lazy">
+          <img src="visuals/profile.jpg" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="era" id="era">
+    <div class="wrap">
+      <div class="era-copy">
+        <h2 class="rv">Tahunmu, dalam <span>3D.</span></h2>
+        <p class="rv">Di akhir tahun, Era menceritakan tahun dengarmu sebagai piringan hitam: lagu pertama, jam favorit, rekor beruntun, sampai sampul belakang yang bisa kamu bagikan. Musiknya diambil dari lagumu sendiri, mulai dari bagian paling enak.</p>
+        <ul class="era-list rv">
+          <li><b>10</b><span>adegan 3D</span></li>
+          <li><b>5</b><span>lagu teratas dalam carousel yang bisa kamu putar</span></li>
+          <li><b>1</b><span>sampul belakang untuk story</span></li>
+        </ul>
+      </div>
+      <div class="era-demo rv">
+        <div class="device big-device">
+          <div class="screen">
+            <iframe id="eraFrame" title="Demo Era 3D" data-src="era/index.html" loading="lazy"></iframe>
+            <button class="try" id="eraTry" type="button">Ketuk untuk mencoba</button>
+          </div>
+        </div>
+        <p class="small">Demo dengan data contoh. Geser ke atas untuk adegan berikutnya.</p>
       </div>
     </div>
   </section>
@@ -220,7 +247,7 @@
   let lyT0 = performance.now(), lastLine = -1;
   const place = idx => {
     const target = timeline[Math.max(0, idx)].line;
-    linesEl.style.transform = `translateY(${(linesEl.parentElement.clientHeight * 0.38) - target.offsetTop}px)`;
+    linesEl.style.transform = `translateY(${(linesEl.parentElement.clientHeight * 0.34) - target.offsetTop}px)`;
   };
   const lyFrame = now => {
     const s = ((now - lyT0) / 1000) % total;
@@ -258,6 +285,11 @@
   chapters.forEach(c => pick.observe(c));
   const near = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { rootMargin: '0px 0px -12% 0px' });
   chapters.forEach(c => near.observe(c));
+
+  // Era demo loads when it comes near, and takes touches only after a tap so it never traps the page scroll.
+  const frame = document.getElementById('eraFrame'), tryBtn = document.getElementById('eraTry');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { frame.src = frame.dataset.src; o.disconnect(); } }), { rootMargin: '300px' }).observe(frame);
+  tryBtn.addEventListener('click', () => { frame.classList.add('live'); tryBtn.hidden = true; });
 
   // Everything else rises in as it arrives.
   const rv = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });

@@ -15,58 +15,44 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script src="site.js" defer></script>
 </head>
-<body>
+<body class="dlpage">
 <header class="nav solid">
   <div class="wrap">
     <a class="logo" href="./"><img src="logo-round.png" alt="">Vintoera</a>
     <nav>
       <a class="hide-sm" href="./#cerita">Fitur</a>
-      <a class="hide-sm" href="./#tanya">Tanya jawab</a>
+      <a class="hide-sm" href="./#era">Era</a>
       <a href="download.html" aria-current="page">Unduh</a>
     </nav>
   </div>
 </header>
 
-<main class="dl">
+<main class="dl2">
+  <div class="vinyl" data-spin="0.2" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="dl-top">
-      <div class="rv">
-        <h1>Unduh Vintoera.</h1>
-        <div class="version">
-          <strong>v<span data-latest="version" data-fallback="terbaru" class="skeleton"></span></strong>
-          <span class="small"><span data-latest="date" class="skeleton"></span></span>
-          <span class="small"><span data-latest="size" class="skeleton"></span> · Android 7.0+</span>
-        </div>
-        <a class="btn big" data-download href="https://github.com/syawalokta/vintoera-download/releases/latest/download/Vintoera.apk">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Unduh Vintoera.apk
-        </a>
-        <p class="small" id="apiNote" hidden style="margin-top:14px">Info versi tidak bisa dimuat saat ini. Tombolnya tetap mengunduh versi terbaru.</p>
-      </div>
-      <div class="qr rv">
-        <div class="code" id="qr" aria-label="Kode QR untuk mengunduh dari HP"></div>
-        <div><b>Sedang di laptop?</b><p>Pindai kode ini dengan kamera HP Android untuk langsung mengunduh.</p></div>
-      </div>
+    <h1 class="rv">Unduh<br>Vintoera.</h1>
+    <p class="ver rv">v<span data-latest="version" data-fallback="terbaru" class="skeleton"></span> · <span data-latest="size" class="skeleton"></span> · Android 7.0+</p>
+
+    <div class="get-row rv">
+      <a class="btn coral big" data-download href="https://github.com/syawalokta/vintoera-download/releases/latest/download/Vintoera.apk">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Unduh APK
+      </a>
+      <div class="qr2"><div class="code" id="qr" aria-label="Kode QR unduhan"></div><span>Pindai dari HP</span></div>
     </div>
 
-    <div class="dl-body">
-      <section class="rv">
-        <h2>Cara memasang</h2>
-        <ol class="steps">
-          <li><div><b>Unduh file APK</b><span>Ketuk tombol unduh dan tunggu sampai selesai.</span></div></li>
-          <li><div><b>Buka filenya</b><span>Kalau diminta, izinkan browser atau file manager untuk menginstal aplikasi tidak dikenal.</span></div></li>
-          <li><div><b>Lewati peringatan Play Protect</b><span>Pilih Detail lainnya, lalu Tetap instal. Peringatan ini muncul karena aplikasinya bukan dari Play Store.</span></div></li>
-          <li><div><b>Sudah punya Vintoera?</b><span>Pasang saja di atasnya. Data, playlist, dan akunmu tetap aman.</span></div></li>
-        </ol>
-      </section>
-      <section class="rv">
-        <h2>Yang baru</h2>
-        <div class="notes" id="notes"><span class="skeleton" style="width:70%"></span></div>
-        <h2 style="margin-top:56px">Versi sebelumnya</h2>
-        <ul class="older" id="older"><li><span class="skeleton" style="width:40%"></span></li></ul>
-        <p style="margin-top:16px"><a class="textlink" href="https://github.com/syawalokta/vintoera-download/releases" rel="noopener">Semua rilis di GitHub</a></p>
-      </section>
-    </div>
+    <ol class="mini rv" aria-label="Cara memasang">
+      <li><b>01</b>Unduh</li>
+      <li><b>02</b>Buka file</li>
+      <li><b>03</b>Tetap instal</li>
+    </ol>
+
+    <details class="whatsnew rv" id="whatsnew">
+      <summary><span>Yang baru di v<span data-latest="version" data-fallback="terbaru"></span></span></summary>
+      <div class="notes" id="notes"></div>
+    </details>
+
+    <p class="older2 rv" id="older"></p>
   </div>
 </main>
 
@@ -81,27 +67,22 @@
 </footer>
 
 <script>
-  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
   document.querySelectorAll('.rv').forEach(el => rv.observe(el));
+  const vinyl = document.querySelector('.dl2 .vinyl');
+  addEventListener('scroll', () => vinyl.style.setProperty('--spin', (scrollY * 0.2) + 'deg'), { passive: true });
 
   document.addEventListener('vintoera:releases', e => {
     const V = window.Vintoera, list = e.detail;
     const link = list && list[0] ? V.pickApk(list[0]).browser_download_url : V.FALLBACK;
-    const target = document.getElementById('qr');
-    if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(link); q.make(); target.innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
-    if (!list || !list.length) {
-      document.getElementById('apiNote').hidden = false;
-      document.getElementById('notes').innerHTML = '<p>Lihat catatan lengkap di <a href="https://github.com/syawalokta/vintoera-download/releases/latest">GitHub</a>.</p>';
-      document.getElementById('older').innerHTML = '';
-      return;
-    }
+    if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(link); q.make(); document.getElementById('qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+    if (!list || !list.length) { document.getElementById('whatsnew').hidden = true; return; }
     const body = list[0].body.split(/\n##\s*Cara install/i)[0].replace(/^\s*#+\s*Yang baru di versi ini\s*\n/i, '');
-    document.getElementById('notes').innerHTML = V.markdown(body) || '<p>Perbaikan dan peningkatan.</p>';
-    const older = list.slice(1, 8);
-    document.getElementById('older').innerHTML = older.length ? older.map(r => {
-      const apk = V.pickApk(r);
-      return `<li><span><b>Vintoera ${V.esc(r.tag_name.replace(/^v/, ''))}</b> <span class="small">· ${V.date(r.published_at)} · ${V.mb(apk.size)}</span></span><a href="${apk.browser_download_url}">Unduh</a></li>`;
-    }).join('') : '<li><span class="small">Belum ada versi sebelumnya.</span></li>';
+    document.getElementById('notes').innerHTML = V.markdown(body);
+    const older = list.slice(1, 6);
+    document.getElementById('older').innerHTML = older.length
+      ? 'Versi lama: ' + older.map(r => `<a href="${V.pickApk(r).browser_download_url}">${V.esc(r.tag_name)}</a>`).join(' · ') + ' · <a href="https://github.com/syawalokta/vintoera-download/releases" rel="noopener">semua</a>'
+      : '';
   });
 </script>
 </body>
