@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vintoera — Musik tanpa iklan, lirik yang ikut bernyanyi</title>
+<meta name="description" content="Vintoera adalah pemutar musik Android tanpa iklan dengan lirik sinkron kata demi kata, lirik di layar kunci, dan backup ke akunmu. Gratis.">
+<meta property="og:title" content="Vintoera">
+<meta property="og:description" content="Musik tanpa iklan, lirik yang ikut bernyanyi. Gratis untuk Android.">
+<meta property="og:image" content="screenshots/player.jpg">
+<meta name="theme-color" content="#0e0912">
+<link rel="icon" href="logo-round.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./"><img src="logo-round.png" alt="">Vintoera</a>
+    <nav>
+      <a class="hide-sm" href="#fitur">Fitur</a>
+      <a class="hide-sm" href="#tanya">Tanya jawab</a>
+      <a href="download.html">Unduh</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Pemutar musik untuk Android</p>
+        <h1>Musik tanpa iklan. Lirik yang <em>ikut bernyanyi.</em></h1>
+        <p class="lead">Semua lagu di YouTube Music, tanpa iklan dan tanpa langganan. Liriknya menyala kata demi kata, bahkan di layar kunci.</p>
+        <div class="cta">
+          <a class="btn primary" href="download.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Unduh gratis
+          </a>
+          <a class="btn ghost" href="#fitur">Lihat fiturnya</a>
+          <span class="meta">Versi <span data-latest="version" data-fallback="terbaru" class="skeleton"></span> · Android 7.0 ke atas · <span data-latest="size" data-fallback="APK" class="skeleton"></span></span>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="record"></div>
+        <div class="phone back"><img src="screenshots/lyrics.jpg" alt=""></div>
+        <div class="phone"><img src="screenshots/player.jpg" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="fitur">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Kenapa Vintoera</p>
+        <h2>Dibuat untuk orang yang benar-benar mendengar.</h2>
+        <p>Bukan sekadar pemutar. Setiap bagian dibuat supaya musik terasa lebih dekat, dari lirik sampai rangkuman tahunanmu.</p>
+      </div>
+
+      <div class="feature">
+        <div class="shot"><img src="screenshots/lyrics.jpg" alt="Lirik sinkron kata demi kata" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">Lirik</p>
+          <h3>Setiap kata menyala tepat saat dinyanyikan.</h3>
+          <p>Lirik sinkron per suku kata dari banyak sumber, dengan terjemahan dan romanisasi untuk lagu Jepang, Korea, dan Mandarin.</p>
+          <ul class="ticks">
+            <li>Beberapa gaya animasi lirik</li>
+            <li>Bagikan baris favorit ke story sebagai kartu lirik</li>
+            <li>Tersimpan untuk didengar offline</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <div class="shot"><img src="screenshots/lockscreen.jpg" alt="Lirik di layar kunci" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">Layar kunci</p>
+          <h3>Liriknya ikut sampai ke layar kunci.</h3>
+          <p>Nyalakan layar saat musik diputar dan liriknya langsung ada, lengkap dengan jam dan kontrol. Saat membuka aplikasi lain, baris yang sedang dinyanyikan muncul di pulau kecil di atas layar.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div class="shot"><img src="screenshots/profile.jpg" alt="Profil dan backup akun" loading="lazy"></div>
+        <div>
+          <p class="eyebrow">Akunmu</p>
+          <h3>Ganti HP, semuanya tetap ada.</h3>
+          <p>Masuk dengan Google atau email. Lagu yang disukai, playlist, artis tersimpan, dan statistik dengarmu dibackup ke akun dan kembali saat kamu masuk lagi.</p>
+          <ul class="ticks">
+            <li>Rangkuman tahunan dalam 3D dengan lagumu sendiri</li>
+            <li>Statistik dengar per minggu, bulan, dan tahun</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Semua yang kamu butuhkan</p>
+        <h2>Dan masih banyak lagi.</h2>
+      </div>
+      <div class="grid">
+        <div><b>Tanpa iklan</b><span>Tidak ada iklan di antara lagu dan tidak ada batas skip.</span></div>
+        <div><b>Download offline</b><span>Simpan lagu dan dengarkan tanpa internet.</span></div>
+        <div><b>Autoplay yang nyambung</b><span>Lagu berikutnya tetap sesuai selera, tidak lompat genre.</span></div>
+        <div><b>Dengar bareng</b><span>Satu room dengan teman, lagu yang sama di waktu yang sama.</span></div>
+        <div><b>Vintoera Connect</b><span>Pindahkan musik antara HP dan PC dalam satu ketukan.</span></div>
+        <div><b>Import playlist</b><span>Bawa playlist dari Spotify dan YouTube Music.</span></div>
+        <div><b>Gapless dan crossfade</b><span>Pergantian lagu yang mulus, plus Spatial Audio.</span></div>
+        <div><b>Kenali lagu</b><span>Cari tahu judul lagu yang sedang diputar di sekitarmu.</span></div>
+        <div><b>Desain liquid glass</b><span>Halus di layar 90 dan 120 Hz.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="tanya">
+    <div class="wrap">
+      <div class="head">
+        <p class="eyebrow">Tanya jawab</p>
+        <h2>Yang sering ditanyakan.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Apakah Vintoera gratis?</summary><p>Ya, sepenuhnya gratis. Tidak ada langganan dan tidak ada iklan.</p></details>
+        <details><summary>Kenapa tidak ada di Play Store?</summary><p>Aplikasi yang memutar musik dari YouTube tidak diizinkan di Play Store, jadi Vintoera dibagikan langsung lewat situs ini.</p></details>
+        <details><summary>Muncul peringatan Play Protect, aman tidak?</summary><p>Peringatan itu muncul karena aplikasinya tidak dipasang dari Play Store. Pilih <b>Detail lainnya</b>, lalu <b>Tetap instal</b>. Setiap versi ditandatangani dengan kunci yang sama.</p></details>
+        <details><summary>Bagaimana cara update?</summary><p>Vintoera mengecek versi baru sendiri dan menawarkannya dari dalam aplikasi. Kamu juga bisa mengunduh versi terbaru di halaman unduh dan memasangnya di atas versi lama tanpa kehilangan data.</p></details>
+        <details><summary>Ada versi iPhone?</summary><p>Belum. Saat ini Vintoera hanya untuk Android.</p></details>
+        <details><summary>Lagunya tidak bisa diputar.</summary><p>Vintoera membutuhkan YouTube Music yang tersedia di negaramu. Kalau tidak tersedia, gunakan VPN ke negara yang didukung.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="wrap">
+      <p class="eyebrow">Siap mendengar?</p>
+      <h2 style="margin-top:14px">Putar eramu sekarang.</h2>
+      <div class="cta">
+        <a class="btn primary" href="download.html">Unduh Vintoera</a>
+        <a class="btn ghost" href="https://github.com/syawalokta/vintoera-download" rel="noopener">Lihat di GitHub</a>
+      </div>
+      <p class="meta" style="margin-top:18px" data-hide-if-unknown><span data-downloads class="skeleton"></span> kali diunduh</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Vintoera. Dikembangkan dari Auralis (GPL-3.0). Tidak berafiliasi dengan YouTube atau Google.</span>
+    <nav>
+      <a href="download.html">Unduh</a>
+      <a href="https://github.com/syawalokta/vintoera-download/releases" rel="noopener">Semua rilis</a>
+      <a href="https://github.com/syawalokta/vintoera-download/issues" rel="noopener">Laporkan masalah</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
