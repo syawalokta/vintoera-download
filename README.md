@@ -7,6 +7,9 @@
     <img src="https://img.shields.io/badge/Download%20APK-Android%207.0%2B-8B5CF6?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" height="44" />
   </a>
 
+  <br />
+  <a href="https://syawalokta.github.io/vintoera-download/">syawalokta.github.io/vintoera-download</a>
+
   <br /><br />
 
   <img src="https://img.shields.io/github/v/release/syawalokta/vintoera-download?style=flat-square&label=versi&color=8B5CF6" alt="Versi terbaru" />
