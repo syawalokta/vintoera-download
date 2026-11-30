@@ -3,160 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vintoera — Musik tanpa iklan, lirik yang ikut bernyanyi</title>
-<meta name="description" content="Vintoera adalah pemutar musik Android tanpa iklan dengan lirik sinkron kata demi kata, lirik di layar kunci, dan backup ke akunmu. Gratis.">
+<title>Vintoera · Musik tanpa iklan, lirik yang ikut bernyanyi</title>
+<meta name="description" content="Pemutar musik Android tanpa iklan. Lirik menyala kata demi kata, juga di layar kunci. Gratis.">
 <meta property="og:title" content="Vintoera">
-<meta property="og:description" content="Musik tanpa iklan, lirik yang ikut bernyanyi. Gratis untuk Android.">
-<meta property="og:image" content="screenshots/player.jpg">
-<meta name="theme-color" content="#0e0912">
+<meta property="og:description" content="Musik tanpa iklan. Lirik yang ikut bernyanyi. Gratis untuk Android.">
+<meta property="og:image" content="https://vintoera.my.id/screenshots/player.jpg">
+<meta name="theme-color" content="#0d0a10">
 <link rel="icon" href="logo-round.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 <script src="site.js" defer></script>
 </head>
 <body>
-<header class="nav">
+<header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="./"><img src="logo-round.png" alt="">Vintoera</a>
     <nav>
-      <a class="hide-sm" href="#fitur">Fitur</a>
+      <a class="hide-sm" href="#cerita">Fitur</a>
       <a class="hide-sm" href="#tanya">Tanya jawab</a>
-      <a href="download.html">Unduh</a>
+      <a class="get" href="download.html">Unduh</a>
     </nav>
   </div>
 </header>
 
 <main>
   <section class="hero">
+    <div class="vinyl" data-spin="0.12" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <p class="eyebrow">Pemutar musik untuk Android</p>
-        <h1>Musik tanpa iklan. Lirik yang <em>ikut bernyanyi.</em></h1>
-        <p class="lead">Semua lagu di YouTube Music, tanpa iklan dan tanpa langganan. Liriknya menyala kata demi kata, bahkan di layar kunci.</p>
-        <div class="cta">
-          <a class="btn primary" href="download.html">
+        <h1 class="sing" id="sing" aria-label="Musik tanpa iklan. Lirik yang ikut bernyanyi.">
+          <span class="w">Musik</span> <span class="w">tanpa</span> <span class="w">iklan.</span><br>
+          <span class="w">Lirik</span> <span class="w">yang</span> <span class="w">ikut</span> <span class="w c">bernyanyi.</span>
+        </h1>
+        <p class="sub">Semua lagu di YouTube Music, tanpa iklan dan tanpa langganan. Gratis, untuk Android.</p>
+        <div class="act">
+          <a class="btn" href="download.html">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Unduh gratis
+            Unduh untuk Android
           </a>
-          <a class="btn ghost" href="#fitur">Lihat fiturnya</a>
-          <span class="meta">Versi <span data-latest="version" data-fallback="terbaru" class="skeleton"></span> · Android 7.0 ke atas · <span data-latest="size" data-fallback="APK" class="skeleton"></span></span>
-        </div>
-      </div>
-      <div class="stage" aria-hidden="true">
-        <div class="record"></div>
-        <div class="phone back"><img src="screenshots/lyrics.jpg" alt=""></div>
-        <div class="phone"><img src="screenshots/player.jpg" alt=""></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band alt" id="fitur">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Kenapa Vintoera</p>
-        <h2>Dibuat untuk orang yang benar-benar mendengar.</h2>
-        <p>Bukan sekadar pemutar. Setiap bagian dibuat supaya musik terasa lebih dekat, dari lirik sampai rangkuman tahunanmu.</p>
-      </div>
-
-      <div class="feature">
-        <div class="shot"><img src="screenshots/lyrics.jpg" alt="Lirik sinkron kata demi kata" loading="lazy"></div>
-        <div>
-          <p class="eyebrow">Lirik</p>
-          <h3>Setiap kata menyala tepat saat dinyanyikan.</h3>
-          <p>Lirik sinkron per suku kata dari banyak sumber, dengan terjemahan dan romanisasi untuk lagu Jepang, Korea, dan Mandarin.</p>
-          <ul class="ticks">
-            <li>Beberapa gaya animasi lirik</li>
-            <li>Bagikan baris favorit ke story sebagai kartu lirik</li>
-            <li>Tersimpan untuk didengar offline</li>
-          </ul>
+          <span class="small">v<span data-latest="version" data-fallback="terbaru" class="skeleton"></span> · <span data-latest="size" data-fallback="APK" class="skeleton"></span> · Android 7.0+</span>
         </div>
       </div>
 
-      <div class="feature flip">
-        <div class="shot"><img src="screenshots/lockscreen.jpg" alt="Lirik di layar kunci" loading="lazy"></div>
-        <div>
-          <p class="eyebrow">Layar kunci</p>
-          <h3>Liriknya ikut sampai ke layar kunci.</h3>
-          <p>Nyalakan layar saat musik diputar dan liriknya langsung ada, lengkap dengan jam dan kontrol. Saat membuka aplikasi lain, baris yang sedang dinyanyikan muncul di pulau kecil di atas layar.</p>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="shot"><img src="screenshots/profile.jpg" alt="Profil dan backup akun" loading="lazy"></div>
-        <div>
-          <p class="eyebrow">Akunmu</p>
-          <h3>Ganti HP, semuanya tetap ada.</h3>
-          <p>Masuk dengan Google atau email. Lagu yang disukai, playlist, artis tersimpan, dan statistik dengarmu dibackup ke akun dan kembali saat kamu masuk lagi.</p>
-          <ul class="ticks">
-            <li>Rangkuman tahunan dalam 3D dengan lagumu sendiri</li>
-            <li>Statistik dengar per minggu, bulan, dan tahun</li>
-          </ul>
+      <div class="device" aria-label="Contoh tampilan lirik Vintoera yang sedang diputar">
+        <div class="screen">
+          <div class="ly" id="ly">
+            <div class="bg"></div>
+            <div class="top"><div class="art"></div><div class="tt"><b>Lampu Kota</b><span>Lagu contoh</span></div></div>
+            <div class="lines" id="lyLines"></div>
+            <div class="bar"><i><b id="lyBar"></b></i><span><em id="lyNow" style="font-style:normal">0:00</em><em style="font-style:normal">0:24</em></span></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band">
+  <section class="story" id="cerita">
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Semua yang kamu butuhkan</p>
-        <h2>Dan masih banyak lagi.</h2>
+      <div class="chapters">
+        <article class="chapter" data-shot="0">
+          <span class="no">01 · LIRIK</span>
+          <h2>Setiap kata menyala tepat saat dinyanyikan.</h2>
+          <p>Lirik disinkronkan per suku kata, diambil dari 13 sumber, termasuk Musixmatch, LRCLIB, dan Spicy Lyrics.</p>
+          <div class="facts"><span>Terjemahan</span><span>Romaji dan Pinyin</span><span>Tersimpan offline</span></div>
+        </article>
+        <article class="chapter" data-shot="1">
+          <span class="no">02 · LAYAR KUNCI</span>
+          <h2>Nyalakan layar, liriknya sudah di sana.</h2>
+          <p>Saat musik diputar, layar kunci menampilkan lirik, jam, dan kontrol. Geser ke atas untuk membuka HP.</p>
+          <p>Buka aplikasi lain, dan baris yang sedang dinyanyikan pindah ke pulau kecil di atas layar.</p>
+        </article>
+        <article class="chapter" data-shot="2">
+          <span class="no">03 · AUTOPLAY</span>
+          <h2>Antrean habis, musiknya tidak.</h2>
+          <p>Lagu berikutnya dipilih dekat dengan lagu yang kamu putar, jadi suasananya tidak lompat ke genre yang jauh.</p>
+        </article>
+        <article class="chapter" data-shot="3">
+          <span class="no">04 · KOLEKSI</span>
+          <h2>Playlist dari mana saja, kumpul di satu tempat.</h2>
+          <p>Import playlist dari Spotify dan YouTube Music, simpan artis dan album, dan unduh lagunya untuk didengar tanpa sinyal.</p>
+        </article>
+        <article class="chapter" data-shot="4">
+          <span class="no">05 · AKUN</span>
+          <h2>Ganti HP, koleksimu ikut pindah.</h2>
+          <p>Masuk dengan Google atau email. Lagu yang disukai, playlist, dan statistik dengar tersimpan di akun dan kembali begitu kamu masuk lagi.</p>
+        </article>
       </div>
-      <div class="grid">
-        <div><b>Tanpa iklan</b><span>Tidak ada iklan di antara lagu dan tidak ada batas skip.</span></div>
-        <div><b>Download offline</b><span>Simpan lagu dan dengarkan tanpa internet.</span></div>
-        <div><b>Autoplay yang nyambung</b><span>Lagu berikutnya tetap sesuai selera, tidak lompat genre.</span></div>
-        <div><b>Dengar bareng</b><span>Satu room dengan teman, lagu yang sama di waktu yang sama.</span></div>
-        <div><b>Vintoera Connect</b><span>Pindahkan musik antara HP dan PC dalam satu ketukan.</span></div>
-        <div><b>Import playlist</b><span>Bawa playlist dari Spotify dan YouTube Music.</span></div>
-        <div><b>Gapless dan crossfade</b><span>Pergantian lagu yang mulus, plus Spatial Audio.</span></div>
-        <div><b>Kenali lagu</b><span>Cari tahu judul lagu yang sedang diputar di sekitarmu.</span></div>
-        <div><b>Desain liquid glass</b><span>Halus di layar 90 dan 120 Hz.</span></div>
+      <div class="pin" aria-hidden="true">
+        <div class="vinyl"></div>
+        <div class="device"><div class="screen" id="shots">
+          <img class="on" src="screenshots/lyrics.jpg" alt="">
+          <img src="screenshots/lockscreen.jpg" alt="" loading="lazy">
+          <img src="screenshots/home.jpg" alt="" loading="lazy">
+          <img src="screenshots/library.jpg" alt="" loading="lazy">
+          <img src="screenshots/profile.jpg" alt="" loading="lazy">
+        </div></div>
       </div>
     </div>
   </section>
 
-  <section class="band alt" id="tanya">
+  <section class="liner">
+    <div class="stamp" aria-hidden="true">VINTOERA<br>SIDE A + B<br>33⅓ RPM</div>
     <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Tanya jawab</p>
-        <h2>Yang sering ditanyakan.</h2>
+      <div class="intro rv">
+        <h2>Isi lengkapnya.</h2>
+        <p>Yang ada di dalam aplikasi, ditulis seperti daftar lagu di balik sampul.</p>
       </div>
-      <div class="faq">
+      <ol class="tracks rv">
+        <li><span class="n">A1</span><b>Tanpa iklan</b><span>Tidak ada iklan di antara lagu, tidak ada batas skip, tidak ada langganan.</span></li>
+        <li><span class="n">A2</span><b>Download untuk offline</b><span>Simpan lagu ke HP dan putar tanpa sinyal.</span></li>
+        <li><span class="n">A3</span><b>Dengar bareng</b><span>Buat room, bagikan kodenya, dan semua mendengar lagu yang sama di detik yang sama.</span></li>
+        <li><span class="n">A4</span><b>Vintoera Connect</b><span>Lanjutkan lagu dari HP ke PC, atau kendalikan PC dari HP.</span></li>
+        <li><span class="n">A5</span><b>Kartu lirik</b><span>Bagikan baris favorit ke Instagram Story, WhatsApp, atau TikTok, dalam empat gaya.</span></li>
+        <li><span class="n">B1</span><b>Era, rangkuman tahunan</b><span>Tahunmu diceritakan sebagai piringan 3D, dengan lagumu sendiri sebagai musiknya.</span></li>
+        <li><span class="n">B2</span><b>Gapless dan crossfade</b><span>Pergantian lagu tanpa jeda, ditambah Spatial Audio.</span></li>
+        <li><span class="n">B3</span><b>Kenali lagu</b><span>Dengar lagu bagus di kafe? Cari tahu judulnya dari HP.</span></li>
+        <li><span class="n">B4</span><b>Statistik dengar</b><span>Per minggu, bulan, dan tahun, dari waktu dengar yang benar-benar terukur.</span></li>
+        <li><span class="n">B5</span><b>Update dari dalam aplikasi</b><span>Versi baru ditawarkan langsung, tanpa perlu kembali ke situs ini.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="qa" id="tanya">
+    <div class="wrap">
+      <h2 class="rv">Sebelum kamu pasang.</h2>
+      <div class="faq rv">
         <details><summary>Apakah Vintoera gratis?</summary><p>Ya, sepenuhnya gratis. Tidak ada langganan dan tidak ada iklan.</p></details>
         <details><summary>Kenapa tidak ada di Play Store?</summary><p>Aplikasi yang memutar musik dari YouTube tidak diizinkan di Play Store, jadi Vintoera dibagikan langsung lewat situs ini.</p></details>
-        <details><summary>Muncul peringatan Play Protect, aman tidak?</summary><p>Peringatan itu muncul karena aplikasinya tidak dipasang dari Play Store. Pilih <b>Detail lainnya</b>, lalu <b>Tetap instal</b>. Setiap versi ditandatangani dengan kunci yang sama.</p></details>
-        <details><summary>Bagaimana cara update?</summary><p>Vintoera mengecek versi baru sendiri dan menawarkannya dari dalam aplikasi. Kamu juga bisa mengunduh versi terbaru di halaman unduh dan memasangnya di atas versi lama tanpa kehilangan data.</p></details>
+        <details><summary>Muncul peringatan Play Protect. Aman?</summary><p>Peringatan itu muncul karena aplikasinya tidak dipasang dari Play Store. Pilih Detail lainnya, lalu Tetap instal. Setiap versi ditandatangani dengan kunci yang sama.</p></details>
+        <details><summary>Bagaimana cara update?</summary><p>Vintoera mengecek versi baru sendiri dan menawarkannya dari dalam aplikasi. Versi baru bisa dipasang di atas versi lama tanpa kehilangan data.</p></details>
         <details><summary>Ada versi iPhone?</summary><p>Belum. Saat ini Vintoera hanya untuk Android.</p></details>
-        <details><summary>Lagunya tidak bisa diputar.</summary><p>Vintoera membutuhkan YouTube Music yang tersedia di negaramu. Kalau tidak tersedia, gunakan VPN ke negara yang didukung.</p></details>
+        <details><summary>Lagunya tidak bisa diputar.</summary><p>Vintoera butuh YouTube Music yang tersedia di negaramu. Kalau tidak tersedia, gunakan VPN ke negara yang didukung.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="band closing">
+  <section class="last">
+    <div class="vinyl" data-spin="0.2" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="eyebrow">Siap mendengar?</p>
-      <h2 style="margin-top:14px">Putar eramu sekarang.</h2>
-      <div class="cta">
-        <a class="btn primary" href="download.html">Unduh Vintoera</a>
-        <a class="btn ghost" href="https://github.com/syawalokta/vintoera-download" rel="noopener">Lihat di GitHub</a>
+      <h2 class="rv">Putar<br><span>eramu.</span></h2>
+      <div class="act rv">
+        <a class="btn coral" href="download.html">Unduh Vintoera</a>
+        <a class="textlink" href="https://github.com/syawalokta/vintoera-download/releases" rel="noopener">Semua rilis di GitHub</a>
+        <span class="small" data-hide-if-unknown><span data-downloads class="skeleton"></span> kali diunduh</span>
       </div>
-      <p class="meta" style="margin-top:18px" data-hide-if-unknown><span data-downloads class="skeleton"></span> kali diunduh</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© Vintoera. Dikembangkan dari Auralis (GPL-3.0). Tidak berafiliasi dengan YouTube atau Google.</span>
+    <span>Vintoera dikembangkan dari Auralis (GPL-3.0). Tidak berafiliasi dengan YouTube atau Google.</span>
     <nav>
       <a href="download.html">Unduh</a>
-      <a href="https://github.com/syawalokta/vintoera-download/releases" rel="noopener">Semua rilis</a>
       <a href="https://github.com/syawalokta/vintoera-download/issues" rel="noopener">Laporkan masalah</a>
     </nav>
   </div>
 </footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Nav gets a ground once the hero scrolls away.
+  const nav = document.getElementById('nav');
+  // Records turn with the scroll.
+  const vinyls = [...document.querySelectorAll('.vinyl, .stamp')];
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      nav.classList.toggle('solid', scrollY > 40);
+      if (!reduce) vinyls.forEach(v => v.style.setProperty('--spin', (scrollY * (parseFloat(v.dataset.spin) || 0.15)) + 'deg'));
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // The headline sings itself once, word by word.
+  const words = [...document.querySelectorAll('#sing .w')];
+  if (reduce) words.forEach(w => w.style.setProperty('--f', 1));
+  else {
+    const t0 = performance.now() + 250, per = 330;
+    const singFrame = now => {
+      let done = true;
+      words.forEach((w, i) => { const f = Math.max(0, Math.min(1, (now - t0 - i * per) / per)); w.style.setProperty('--f', f.toFixed(3)); if (f < 1) done = false; });
+      if (!done) requestAnimationFrame(singFrame);
+    };
+    requestAnimationFrame(singFrame);
+  }
+
+  // The phone plays a lyric screen like the app's: words fill as they're sung, lines glide up.
+  // Lyrics written for this page.
+  const song = [
+    ['Kita jalan pelan di bawah lampu kota', 'We walk slowly under the city lights'],
+    ['Lagu lama diputar lagi di kepala', 'An old song plays again in my head'],
+    ['Setiap kata menyala saat dinyanyikan', 'Every word lights up as it is sung'],
+    ['Dan malam ini terasa seperti era kita', 'And tonight feels like our era']
+  ];
+  const linesEl = document.getElementById('lyLines'), bar = document.getElementById('lyBar'), nowEl = document.getElementById('lyNow');
+  const WORD = 0.42, GAP = 0.9;
+  let t = 0; const timeline = [];
+  song.forEach(([text, tr]) => {
+    const line = document.createElement('p'); line.className = 'line';
+    const ws = text.split(' ').map(w => { const s = document.createElement('span'); s.className = 'word'; s.textContent = w; return s; });
+    ws.forEach((s, i) => { line.appendChild(s); if (i < ws.length - 1) line.appendChild(document.createTextNode(' ')); });
+    const trEl = document.createElement('span'); trEl.className = 'tr'; trEl.textContent = tr; line.appendChild(trEl);
+    linesEl.appendChild(line);
+    const start = t; t += ws.length * WORD;
+    timeline.push({ line, ws, start, end: t }); t += GAP;
+  });
+  const total = t + 1.2;
+  let lyT0 = performance.now(), lastLine = -1;
+  const place = idx => {
+    const target = timeline[Math.max(0, idx)].line;
+    linesEl.style.transform = `translateY(${(linesEl.parentElement.clientHeight * 0.38) - target.offsetTop}px)`;
+  };
+  const lyFrame = now => {
+    const s = ((now - lyT0) / 1000) % total;
+    let active = -1;
+    timeline.forEach((L, i) => {
+      if (s >= L.start - 0.25) active = i;
+      L.ws.forEach((w, k) => {
+        const ws = L.start + k * WORD, f = Math.max(0, Math.min(1, (s - ws) / WORD));
+        w.style.setProperty('--f', f.toFixed(3));
+        w.style.setProperty('--g', f > 0 && f < 1 ? 1 : 0);
+      });
+    });
+    if (active !== lastLine) {
+      lastLine = active;
+      timeline.forEach((L, i) => { L.line.classList.toggle('on', i === active); L.line.classList.toggle('done', i < active); });
+      place(active);
+    }
+    bar.style.setProperty('--p', (s / total * 100).toFixed(2) + '%');
+    const sec = Math.floor(s); nowEl.textContent = `0:${String(sec).padStart(2, '0')}`;
+    requestAnimationFrame(lyFrame);
+  };
+  if (reduce) { timeline.forEach(L => L.ws.forEach(w => w.style.setProperty('--f', 1))); timeline[2].line.classList.add('on'); requestAnimationFrame(() => place(2)); }
+  else requestAnimationFrame(lyFrame);
+  addEventListener('resize', () => place(Math.max(0, lastLine)));
+
+  // Story: the chapter in the middle of the screen chooses the phone's screen.
+  const shots = [...document.querySelectorAll('#shots img')];
+  const chapters = [...document.querySelectorAll('.chapter')];
+  const pick = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const n = +e.target.dataset.shot;
+    shots.forEach((img, i) => img.classList.toggle('on', i === n));
+  }), { rootMargin: '-45% 0px -45% 0px' });
+  chapters.forEach(c => pick.observe(c));
+  const near = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { rootMargin: '0px 0px -12% 0px' });
+  chapters.forEach(c => near.observe(c));
+
+  // Everything else rises in as it arrives.
+  const rv = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  document.querySelectorAll('.rv').forEach(el => rv.observe(el));
+})();
+</script>
 </body>
 </html>
